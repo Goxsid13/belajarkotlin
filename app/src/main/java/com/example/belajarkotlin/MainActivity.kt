@@ -12,24 +12,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.belajarkotlin.ui.theme.belajarkotlinTheme
+import com.example.belajarkotlin.ui.screens.LoginScreen
+import com.example.belajarkotlin.ui.theme.LoginTheme
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            belajarkotlinTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+            LoginTheme {
+                LoginScreen()
             }
         }
     }
-}
-
+}  
+/*
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     Text(
@@ -44,4 +42,5 @@ fun GreetingPreview() {
     belajarkotlinTheme {
         Greeting("Android")
     }
-}
+}*/
+
