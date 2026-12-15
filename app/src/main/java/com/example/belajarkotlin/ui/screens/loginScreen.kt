@@ -17,16 +17,17 @@ import androidx.compose.ui.unit.sp
 fun LoginScreen(
     onLoginSuccess: () -> Unit = {},
     onForgotPasswordClick: () -> Unit = {},
-    onGoogleLoginClick: () -> Unit = {}
+    onGoogleLoginClick: () -> Unit = {},
+    onDaftarClick: () -> Unit = {}
 ) {
-    var email by remember { mutableStateOf("admin") }
-    var password by remember { mutableStateOf("12345678") }
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
     var pesanStatus by remember { mutableStateOf("") }
     
     var latarLayar = MaterialTheme.colorScheme.background
     var warnaTeks = MaterialTheme.colorScheme.onBackground
     var warnaAksen = MaterialTheme.colorScheme.primary
-    
+    var warnaBiruKirim = Color(0xff1976D2)
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -92,20 +93,49 @@ fun LoginScreen(
             )
 
             Spacer(modifier = Modifier.height(8.dp))
+            
+            TextButton(onClick = {onDaftarClick() } ) {
+                Text(text = "Daftar", color = warnaTeks)
+            }
 
-            Box(modifier = Modifier.fillMaxWidth()) {
+            Row (
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 Text(
                     text = "Lupa sandi",
                     color = warnaTeks.copy(alpha = 0.8f),
                     fontSize = 13.sp,
                     modifier = Modifier
-                        .align(Alignment.CenterStart)
                         .clickable {
                             pesanStatus = "Fitur lupa sandi belum dihubungkan."
                             onForgotPasswordClick()
                         }
                         .padding(vertical = 4.dp)
                 )
+                Button(
+                    onClick = {
+                        if (email == "admin" && password == "12345678") {
+                            pesanStatus = "Login berhasil!"
+                            onLoginSuccess()
+                        } else {
+                            pesanStatus = "email atau password belum sesuai."
+                        }
+                    },
+                    shape = RoundedCornerShape(8.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = warnaBiruKirim,
+                        contentColor = Color.White
+                    ),
+                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp)
+                ) {
+                    Text(
+                        text = "kirim",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
             }
 
             if (pesanStatus.isNotEmpty()) {
@@ -125,7 +155,7 @@ fun LoginScreen(
                         pesanStatus = "Login berhasil!"
                         onLoginSuccess()
                     } else {
-                        pesanStatus = "Email atau password belum sesuai (admin / 12345678)."
+                        pesanStatus = "Email atau password belum sesuai."
                     }
                     onGoogleLoginClick()
                 },
